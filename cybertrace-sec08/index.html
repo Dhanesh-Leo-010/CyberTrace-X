@@ -18,7 +18,95 @@
     <div class="beam beam-3"></div>
   </div>
 
-  <div class="app-shell">
+  <!-- Login Gate (Sapphire-Indigo Frosted Glass) -->
+  <section class="login-screen" id="loginScreen" aria-label="Sign in to CyberTrace X">
+    <div class="login-card">
+      <div class="login-brand-col">
+        <div>
+          <div class="login-logo-row">
+            <div class="brand-shield login-shield" aria-hidden="true">
+              <svg width="38" height="38" viewBox="0 0 36 36" fill="none">
+                <path d="M18 3L5 8.5V17.5C5 25.4 10.6 31.8 18 34C25.4 31.8 31 25.4 31 17.5V8.5L18 3Z" fill="url(#loginShieldGrad)" stroke="#60a5fa" stroke-width="1.6"/>
+                <path d="M13 17C13 14.2 15.2 12 18 12C20.8 12 23 14.2 23 17V20" stroke="#e0f2fe" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M15.5 17.5C15.5 16.1 16.6 15 18 15C19.4 15 20.5 16.1 20.5 17.5V22.5" stroke="#bae6fd" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M18 17.5V24.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M11 19.5C11.4 22.8 13.8 25.2 17 26" stroke="#7dd3fc" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M25 19C24.8 21.5 23.6 23.7 21.6 25" stroke="#7dd3fc" stroke-width="1.3" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="loginShieldGrad" x1="5" y1="3" x2="31" y2="34" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#1d4ed8" stop-opacity="0.72"/>
+                    <stop offset="1" stop-color="#0ea5e9" stop-opacity="0.25"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div>
+              <div class="login-brand-title">CyberTrace<span class="brand-x">X</span></div>
+              <div class="login-brand-sub">Digital Forensics Assistant · SEC-08</div>
+            </div>
+          </div>
+
+          <h1 class="login-hero-title">Investigate logs with clarity and verifiable proof.</h1>
+          <p class="login-hero-desc">
+            Read multi-format logs, align skewed system clocks, trace attack paths, spot missing records, and check every claim before finalizing your report.
+          </p>
+
+          <ul class="login-features">
+            <li><span class="lf-dot"></span> Multi-format log reader (CSV, TXT, JSON)</li>
+            <li><span class="lf-dot"></span> Interactive clock drift &amp; timeline repair</li>
+            <li><span class="lf-dot"></span> Missing log gap detection with cause analysis</li>
+            <li><span class="lf-dot"></span> Claim-to-proof stress testing &amp; printable reports</li>
+          </ul>
+        </div>
+
+        <div class="login-status-footer">
+          <span class="status-dot-green"></span>
+          <span>Evaluation Workspace · Client-Side Demo Auth</span>
+        </div>
+      </div>
+
+      <div class="login-form-col">
+        <div class="login-form-head">
+          <div class="view-eyebrow">ACCESS CONSOLE</div>
+          <h2>Sign in to your workspace</h2>
+          <p>Enter your credentials or pick a one-click demo account below.</p>
+        </div>
+
+        <div class="login-error" id="loginError" role="alert" style="display:none;"></div>
+
+        <form class="login-form" id="loginForm" autocomplete="off">
+          <label class="login-field">
+            <span>Username</span>
+            <input type="text" id="loginUsername" name="username" placeholder="e.g. investigator" required />
+          </label>
+
+          <label class="login-field">
+            <span>Password</span>
+            <div class="login-pass-wrap">
+              <input type="password" id="loginPassword" name="password" placeholder="Enter password" required />
+              <button type="button" class="login-pass-toggle" id="toggleLoginPass">Show</button>
+            </div>
+          </label>
+
+          <div class="login-options">
+            <label class="login-remember">
+              <input type="checkbox" id="loginRemember" checked />
+              <span>Keep me signed in</span>
+            </label>
+            <span class="login-hint">Demo Mode</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary login-submit-btn">Sign In to Dashboard</button>
+        </form>
+
+        <div class="login-divider"><span>ONE-CLICK DEMO LOGINS</span></div>
+
+        <div class="demo-login-grid" id="demoLoginGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="appShell" style="display:none;">
     <!-- Full-Height Frosted Glass Left Sidebar -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-brand">
@@ -131,6 +219,14 @@
             <span class="notif-dot" id="alertNotifCount" style="display:none;">0</span>
           </button>
           <button class="btn btn-sm btn-primary" id="btnQuickReport" title="Open Summary Report">Report</button>
+          <div class="user-session-chip" id="userSessionChip" style="display:none;">
+            <span class="user-chip-avatar" id="userChipAvatar" data-accent="blue">MC</span>
+            <div class="user-chip-meta">
+              <span class="user-chip-name" id="userChipName">Maya Chen</span>
+              <span class="user-chip-role" id="userChipRole">INVESTIGATOR</span>
+            </div>
+            <button type="button" class="user-chip-logout" id="btnLogout" title="Sign out">Logout</button>
+          </div>
         </div>
       </header>
 
@@ -177,6 +273,7 @@
   <script src="js/data-generator.js"></script>
   <script src="js/engines.js"></script>
   <script src="js/charts.js"></script>
+  <script src="js/auth.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
